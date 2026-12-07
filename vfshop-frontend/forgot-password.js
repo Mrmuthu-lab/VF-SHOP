@@ -30,7 +30,9 @@ async function handleResponse(response) {
 
     if (!response.ok) {
         throw new Error(
-            data.message || data.error || `Server error: ${response.status}`
+            data.message ||
+            data.error ||
+            `Server error: ${response.status}`
         );
     }
 
@@ -57,22 +59,23 @@ emailForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(`${API_URL}/forgot-password`, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                email: userEmail
-            })
-        });
+        const response = await fetch(
+            `${API_URL}/auth/forgot-password`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: userEmail
+                })
+            }
+        );
 
         const data = await handleResponse(response);
 
-        message.textContent = data.message || "OTP request completed.";
+        message.textContent =
+            data.message || "OTP request completed.";
 
         emailForm.style.display = "none";
         otpForm.style.display = "block";
@@ -85,6 +88,7 @@ emailForm.addEventListener("submit", async function (event) {
     } catch (error) {
 
         message.textContent = error.message;
+        console.error("Send OTP Error:", error);
 
     } finally {
 
@@ -106,19 +110,19 @@ otpForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(`${API_URL}/verify-otp`, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                email: userEmail,
-                otp: otp
-            })
-        });
+        const response = await fetch(
+            `${API_URL}/auth/verify-otp`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: userEmail,
+                    otp: otp
+                })
+            }
+        );
 
         const data = await handleResponse(response);
 
@@ -139,6 +143,7 @@ otpForm.addEventListener("submit", async function (event) {
     } catch (error) {
 
         message.textContent = error.message;
+        console.error("Verify OTP Error:", error);
     }
 });
 
@@ -170,27 +175,28 @@ resetForm.addEventListener("submit", async function (event) {
 
     try {
 
-        const response = await fetch(`${API_URL}/reset-password`, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                email: userEmail,
-                resetToken: resetToken,
-                newPassword: newPassword
-            })
-        });
+        const response = await fetch(
+            `${API_URL}/auth/reset-password`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: userEmail,
+                    resetToken: resetToken,
+                    newPassword: newPassword
+                })
+            }
+        );
 
         const data = await handleResponse(response);
 
         stepTitle.textContent = "Password Changed!";
 
         stepDescription.textContent =
-            data.message || "Your password has been reset successfully.";
+            data.message ||
+            "Your password has been reset successfully.";
 
         resetForm.style.display = "none";
 
@@ -200,5 +206,6 @@ resetForm.addEventListener("submit", async function (event) {
     } catch (error) {
 
         message.textContent = error.message;
+        console.error("Reset Password Error:", error);
     }
 });
