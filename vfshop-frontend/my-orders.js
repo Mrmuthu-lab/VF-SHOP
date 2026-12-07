@@ -1,5 +1,5 @@
 
-const MY_ORDERS_API_URL = "http://localhost:8080/api";
+const API_URL = "https://vfshop-backend.onrender.com/api";
 
 let currentUser = null;
 let myOrders = [];

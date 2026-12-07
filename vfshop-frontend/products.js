@@ -3,7 +3,7 @@
 // VF SHOP - ADMIN PRODUCT MANAGEMENT
 // ============================================
 
-const PRODUCT_API_URL = "http://localhost:8080/api/products";
+const API_URL = "https://vfshop-backend.onrender.com/api/products";
 
 const productForm = document.getElementById("product-form");
 const productIdInput = document.getElementById("product-id");
