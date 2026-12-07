@@ -1,5 +1,5 @@
 
-const ADMIN_API_URL = "http://localhost:8080/api";
+const ADMIN_API_URL = "https://vfshop-backend.onrender.com/api";
 
 let allOrders = [];
 let allCustomers = [];
