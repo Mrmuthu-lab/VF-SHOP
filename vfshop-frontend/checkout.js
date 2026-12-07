@@ -1,6 +1,5 @@
 
-const API_URL = "http://localhost:8080/api";
-
+const API_URL = "https://vfshop-backend.onrender.com/api";
 let cart = [];
 let currentUser = null;
 let appliedCoupon = localStorage.getItem("vfshop_coupon") || "";
