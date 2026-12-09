@@ -1,9 +1,35 @@
 
 const API_BASE = "https://vfshop-backend.onrender.com/api/auth";
 
-// ===============================
+// =====================================
+// COMMON API RESPONSE HANDLER
+// =====================================
+
+async function handleResponse(response) {
+    const text = await response.text();
+
+    let data = {};
+
+    if (text) {
+        try {
+            data = JSON.parse(text);
+        } catch {
+            data = { message: text };
+        }
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || `Server error: ${response.status}`
+        );
+    }
+
+    return data;
+}
+
+// =====================================
 // LOGIN
-// ===============================
+// =====================================
 
 const loginForm = document.getElementById("loginForm");
 
@@ -26,14 +52,13 @@ if (loginForm) {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({
+                    email,
+                    password
+                })
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed!");
-            }
+            const data = await handleResponse(response);
 
             if (!data.token) {
                 throw new Error("JWT token missing in login response!");
@@ -55,7 +80,7 @@ if (loginForm) {
             message.textContent = "Login successful!";
             message.style.color = "green";
 
-            // ROLE BASED REDIRECT
+            // Role Based Redirect
             if (user.role === "ADMIN") {
                 window.location.href = "admin.html";
             } else {
@@ -75,9 +100,9 @@ if (loginForm) {
     });
 }
 
-// ===============================
+// =====================================
 // REGISTER
-// ===============================
+// =====================================
 
 const registerForm = document.getElementById("registerForm");
 
@@ -116,13 +141,11 @@ if (registerForm) {
                 })
             });
 
-            const data = await response.json();
+            const data = await handleResponse(response);
 
-            if (!response.ok) {
-                throw new Error(data.message || "Registration failed!");
-            }
+            message.textContent =
+                data.message || "Registration successful! Please login.";
 
-            message.textContent = "Registration successful! Please login.";
             message.style.color = "green";
 
             registerForm.reset();
