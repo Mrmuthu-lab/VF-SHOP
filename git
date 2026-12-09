@@ -1,0 +1,4 @@
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+O    1657       1    1657      16172  ?         197609 12:42:13 /usr/bin/mintty
+     1796    1658    1796      17384  pty0      197609 12:42:42 /usr/bin/PS
+     1658    1657    1658      13900  pty0      197609 12:42:13 /usr/bin/bash
